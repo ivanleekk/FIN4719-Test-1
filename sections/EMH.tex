@@ -1,0 +1,63 @@
+\section{Efficient Market Hypothesis (EMH)}
+The Efficient Market Hypothesis posits that security prices accurately reflect all available information and respond rapidly to new information.
+
+\subsection{Forms of EMH}
+\begin{itemize}
+	\item \textbf{Weak Form:} Prices reflect all information contained in past prices. Technical analysis is useless.
+	\item \textbf{Semi-Strong Form:} Prices reflect all publicly available information (e.g., news, earnings). Fundamental analysis is useless.
+	\item \textbf{Strong Form:} Prices reflect all information, including inside information. Insider trading is useless.
+\end{itemize}
+
+\subsection{Random Walk Models}
+The Random Walk theory suggests that price changes are random and unpredictable, consistent with weak-form efficiency.
+
+\textbf{Discrete Random Walk:}
+$S_t = S_{t-1} + \epsilon_t$, where $\epsilon_t \sim N(0, dt)$
+The variance of cumulative increments is proportional to time.
+
+\textbf{Continuous Time Models:}
+\begin{itemize}
+	\item \textbf{Arithmetic Random Walk:} $dS_t = \mu dt + \sigma dW_t$. Prone to negative stock prices.
+	\item \textbf{Geometric Brownian Motion (GBM):} $dS_t / S_t = \mu dt + \sigma dW_t$. Models returns rather than prices, preventing negative prices.
+	\item \textbf{GBM Solution (Log-normal):}
+	      $S_t = S_0 e^{(\mu - \frac{1}{2}\sigma^2)t + \sigma W_t}$ \\
+	      $\ln(S_t) \sim N(\ln(S_0) + (\mu - \frac{1}{2}\sigma^2)t, \sigma^2 t)$.
+\end{itemize}
+
+\subsection{Lo and MacKinlay (1988) Variance Ratio Test}
+A specification test for the Random Walk Hypothesis (RWH) based on the property that the variance of the increments of a random walk is linear in the sampling interval.
+
+\textbf{Hypothesis:}
+If prices follow a random walk, the variance of $q$-period returns should be $q$ times the variance of 1-period returns.
+$H_0: \text{Variance Ratio (VR)} = 1$
+
+\textbf{Variance Ratio Definition:}
+$VR(q) = \frac{\sigma^2(q)}{\sigma^2(1)} = \frac{Var(X_t - X_{t-q})}{q \times Var(X_t - X_{t-1})} = 1 + 2\sum_{k=1}^{q-1} (1 - \frac{k}{q})\rho(k)$
+where $\rho(k)$ is the $k$-th order autocorrelation coefficient.
+
+\textbf{Estimators:}
+Define $X_t = \ln P_t$, $\hat{\mu} = \frac{1}{nq}(X_{nq} - X_0)$.
+\begin{itemize}
+	\item One-period variance estimator $\hat{\sigma}_a^2$:
+	      $\hat{\sigma}_a^2 = \frac{1}{nq-1} \sum_{k=1}^{nq} (X_k - X_{k-1} - \hat{\mu})^2$
+	\item q-period variance estimator $\hat{\sigma}_c^2$ (using overlapping data to increase power):
+	      $\hat{\sigma}_c^2(q) = \frac{1}{m} \sum_{k=q}^{nq} (X_k - X_{k-q} - q\hat{\mu})^2$
+	      where $m = q(nq - q + 1)(1 - \frac{q}{nq})$.
+\end{itemize}
+
+\textbf{Test Statistics:}
+The standardized test statistic is asymptotically normal: $z(q) = \frac{VR(q) - 1}{\sqrt{\phi(q)}} \sim N(0,1)$.
+\begin{itemize}
+	\item \textbf{Homoscedasticity Assumption:} Assumes i.i.d. increments.
+	      $\phi(q) = \frac{2(2q-1)(q-1)}{3nq}$
+	\item \textbf{Heteroscedasticity Assumption:} Robust to changing variances.
+	      $\phi^*(q) = \sum_{j=1}^{q-1} [\frac{2(q-j)}{q}]^2 \delta(j)$, where $\delta(j)$ is the heteroscedasticity-consistent estimator for the variance of the autocorrelation.
+\end{itemize}
+
+\textbf{Results \& Interpretation:}
+\begin{itemize}
+	\item $VR = 1$: Consistent with Random Walk (Weak-form efficiency).
+	\item $VR > 1$: Positive autocorrelation (Momentum/Trending).
+	\item $VR < 1$: Negative autocorrelation (Mean Reversion/Reversal).
+	\item Lo \& MacKinlay Findings: Rejection of RWH for weekly US stock returns (1962-1985). Significant positive serial correlation ($VR > 1$) found, especially in smaller stocks.
+\end{itemize}

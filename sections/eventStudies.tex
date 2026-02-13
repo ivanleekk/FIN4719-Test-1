@@ -1,0 +1,53 @@
+\section{Event Studies}
+An event study is a statistical method to measure the impact of a specific event on the value of a firm. It isolates the stock price impact of the event by removing "normal" market movements.
+
+\subsection{Core Concepts}
+\begin{itemize}
+	\item \textbf{Assumption:} Relies on \textbf{Semi-Strong Form Market Efficiency}. Stock prices are assumed to reflect all publicly available information immediately. Adjustments should be full, immediate, and not excessive.
+	\item \textbf{Purpose:} To test market efficiency and the information content of announcements (e.g., earnings, mergers, dividends).
+	\item \textbf{Hypothesis Testing:}
+	      $H_0$: The event has no impact on stock prices ($AR = 0$).
+	\item \textbf{Errors:}
+	      \begin{itemize}
+		      \item \textbf{Type 1 Error (False Positive):} Detecting a pattern when none exists. More problematic than Type 2 errors. Alpha is typically set at 1\% to minimize this.
+		      \item \textbf{Type 2 Error (False Negative):} Failing to detect a real trend.
+	      \end{itemize}
+\end{itemize}
+
+\subsection{The 5-Step Methodology}
+A standardized process to calculate the abnormal return attributable to the event.
+
+\begin{enumerate}
+	\item \textbf{Identify Event Date:} Determine the exact date the information became public. Accuracy is critical; check newswires and press releases.
+	\item \textbf{Collect Returns:} Gather daily stock returns ($R_{i,t}$) for the firm and the market index ($R_{m,t}$) over the estimation and event windows.
+	\item \textbf{Estimate Expected Returns:} Use the \textbf{Market Model} over an \textbf{Estimation Window} (typically -244 to -11 days prior to the event) to determine the firm's normal relationship with the market ($\alpha_i, \beta_i$).
+	      $R_{i,t} = \alpha_i + \beta_i R_{m,t} + \epsilon_{i,t}$.
+	\item \textbf{Predict Expected Returns:} Use the estimated parameters ($\hat{\alpha}_i, \hat{\beta}_i$) to calculate the expected return $E(R_{i,t})$ during the \textbf{Event Window} (e.g., -1 to +1 days).
+	\item \textbf{Measure Abnormal Returns (AR):} Calculate the difference between the actual and expected return.
+	      $AR_{i,t} = R_{i,t} - E(R_{i,t})$
+	      \textbf{Cumulative Abnormal Return (CAR):} Aggregating ARs over the event window to measure total impact.
+	      $CAR_{i, [t_1, t_2]} = \sum_{t=t_1}^{t_2} AR_{i,t}$.
+\end{enumerate}
+
+\subsection{Ball and Brown (1968)}
+The seminal paper that launched event study methodology.
+\begin{itemize}
+	\item \textbf{Study:} Evaluated the information content of accounting income numbers (earnings announcements).
+	\item \textbf{Findings:} Stock prices anticipate earnings changes. Most of the information content is incorporated into prices \textit{before} the actual announcement.
+	\item \textbf{Distinction:} Unlike De Bondt \& Thaler (1985), which uses a long window (3 years) based on past returns, Ball \& Brown use a short window around a specific corporate event.
+\end{itemize}
+
+\subsection{Common Pitfalls}
+\begin{itemize}
+	\item \textbf{Look-Ahead Bias:} Using information that wasn't available at the time of the trade.
+	\item \textbf{Survivorship Bias:} Excluding firms that have been delisted (e.g., bankruptcies), leading to overstated returns.
+	\item \textbf{Data Snooping / p-Hacking:} Testing multiple event windows until a significant result is found.
+	\item \textbf{Cross-Sectional Correlation:} Events clustering in time (e.g., earnings season) can lead to understated standard errors.
+	\item \textbf{Thin Trading:} Illiquid stocks with stale prices can bias beta estimates.
+\end{itemize}
+
+\subsection{Case Studies}
+\begin{itemize}
+	\item \textbf{Meta Dividend:} Meta initiated a dividend for the first time. Theoretically (Modigliani-Miller), this shouldn't affect value, but prices surged due to information asymmetry (signaling financial health).
+	\item \textbf{CEO Sudden Death:} Market reaction to a CEO's sudden death provides a clean identification of the CEO's value to shareholders, as the event is exogenous and the reaction is immediate.
+\end{itemize}

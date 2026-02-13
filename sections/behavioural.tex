@@ -1,0 +1,60 @@
+\section{Behavioral Finance}
+Behavioral finance relaxes the assumption of rational investors to explain market anomalies that persist over time. It relies on three key pillars: information processing biases, correlated biases, and limits to arbitrage.
+
+\subsection{The Shiller (1984) Model}
+A framework reconciling EMH with behavioral finance by incorporating investor sentiment and arbitrage costs into pricing.
+
+\textbf{Valuation Formula:}
+$P_t = V_t + S_t$
+$P_t = \sum_{k=0}^{\infty}\frac{E_t(D_{t+k})}{(1+r)^{k+1}} + \sum_{k=0}^{\infty}\frac{\phi E_t(Y_{t+k})}{(1+r)^{k+1}}$
+
+\begin{itemize}
+	\item \textbf{Fundamentals ($V_t$):} The present value of expected future dividends.
+	\item \textbf{Sentiment ($S_t$):} The component driven by noise traders ($Y_t$) and arbitrage costs ($\phi$).
+	\item \textbf{Arbitrage Costs ($\phi$):}
+	      \begin{itemize}
+		      \item If $\phi \rightarrow 0$: Arbitrage is free, EMH holds ($P_t = V_t$).
+		      \item If $\phi \rightarrow \infty$: Arbitrage is costly, noise traders determine price.
+	      \end{itemize}
+\end{itemize}
+
+\subsection{Information Processing Biases}
+Investors make systematic errors in processing information, deviating from Bayes' rule.
+
+\begin{itemize}
+	\item \textbf{Representativeness Heuristic:} Investors overweight recent information and deemphasize base rates (e.g., assuming recent growth will continue indefinitely). Leads to overreaction.
+	\item \textbf{Overconfidence:} Investors place too much faith in their ability to process information (e.g., 74\% of managers think they are above average). Leads to excessive trading.
+	\item \textbf{Biased Self-Attribution:} Investors attribute success to skill and failure to bad luck/chance. Reinforces overconfidence.
+	\item \textbf{Conservatism Bias:} Investors are slow to update beliefs in response to new evidence. Leads to underreaction (e.g., Post-Earnings Announcement Drift).
+\end{itemize}
+
+\subsection{Limits to Arbitrage}
+Rational arbitrageurs cannot fully correct mispricing due to risks and costs.
+
+\begin{itemize}
+	\item \textbf{Fundamental Risk:} No perfect substitute assets exist to hedge the risk perfectly.
+	\item \textbf{Noise Trader Risk:} Mispricing can worsen before it corrects ("The market can stay irrational longer than you can stay solvent").
+	\item \textbf{Implementation Costs:} Transaction costs, short-selling constraints, and capital limits prevent infinite trading.
+\end{itemize}
+
+\subsection{De Bondt and Thaler (1985): Market Overreaction}
+A seminal study testing whether the stock market overreacts to unexpected news events, violating weak-form efficiency.
+
+\textbf{Hypothesis:}
+If investors overreact, extreme price movements in one direction should be followed by price movements in the opposite direction (Mean Reversion).
+
+\textbf{Methodology:}
+\begin{itemize}
+	\item Form "Winner" and "Loser" portfolios based on cumulative excess returns over a prior formation period (e.g., 3 years).
+	\item \textbf{Loser Portfolio:} Bottom 35 worst-performing stocks.
+	\item \textbf{Winner Portfolio:} Top 35 best-performing stocks.
+	\item Track performance over a subsequent test period (e.g., 3 years).
+\end{itemize}
+
+\textbf{Key Findings:}
+\begin{itemize}
+	\item \textbf{Reversal:} Loser portfolios consistently outperform winner portfolios in the test period. The loser portfolio outperformed the market by $\sim$19.6\%, while winners underperformed by $\sim$5\%.
+	\item \textbf{Asymmetry:} The overreaction effect is much larger for losers (undervalued stocks rebounding) than for winners.
+	\item \textbf{Seasonality (January Effect):} A significant portion of the excess returns for the loser portfolio is realized in January, even up to 5 years after formation.
+	\item \textbf{Implication:} Supports the Overreaction Hypothesis and contradicts weak-form EMH, as past returns predict future reversals.
+\end{itemize}
